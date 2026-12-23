@@ -13,10 +13,9 @@
     .grid-reels {
       display: grid;
       grid-template-columns: repeat(4, 1fr); /* 4 Reels por fila */
-      gap: 14px;
-      padding: 12px;
-      max-width: 1400px;
-      margin: 0 auto;
+      gap: 5vw; /* 5% del ancho de la pantalla entre filas y columnas */
+      padding: 4vw 5vw; /* Margen proporcional en los bordes */
+      width: 100%;
     }
     .reel-item {
       position: relative;
@@ -33,13 +32,13 @@
     }
     /* Responsivo para pantallas más pequeñas */
     @media (max-width: 960px) {
-      .grid-reels { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .grid-reels { grid-template-columns: repeat(3, 1fr); gap: 4vw; padding: 4vw; }
     }
     @media (max-width: 680px) {
-      .grid-reels { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .grid-reels { grid-template-columns: repeat(2, 1fr); gap: 4vw; padding: 4vw; }
     }
     @media (max-width: 420px) {
-      .grid-reels { grid-template-columns: 1fr; }
+      .grid-reels { grid-template-columns: 1fr; gap: 5vw; padding: 5vw; }
     }
   </style>
 </head>
