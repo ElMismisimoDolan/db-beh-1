@@ -1,1 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reels - Parque Kaukari</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .grid-reels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 Reels por fila */
+      gap: 14px;
+      padding: 12px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .reel-item {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111;
+    }
+    .reel-item iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    /* Responsivo para pantallas más pequeñas */
+    @media (max-width: 960px) {
+      .grid-reels { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    }
+    @media (max-width: 680px) {
+      .grid-reels { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+    @media (max-width: 420px) {
+      .grid-reels { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
 
+  <div class="grid-reels" id="reels-container"></div>
+
+  <script>
+    // PARA ACTUALIZAR: Solo agrega o quita códigos en esta lista (entre comillas y separados por coma)
+    const reels = [
+      "DLyToU1MOlX", "DMDQQzGs0v1", "DMbkYMgsCxn", "DM5xoW2p_Gq",
+      "DMftDjCx1Ul", "DMypt5uM9iC", "DM-0wnpMV-P", "DNHIBG0xSqq",
+      "DNMd8vlsIqx", "DNWH6Zzp3SX", "DNy0gFiYhqu", "DN1JcahYpN3",
+      "DOG85k2kfc6", "DOL3XTWEZ_2", "DOMspnNkfMf", "DOrDgAJEYxD",
+      "DPd1eWHEZEE", "DPrEDu8EUm0", "DQU475XEZiq", "DQ2L_LQkYHs",
+      "DQ6373uEUgd", "DRUcFyEkcq9", "DRaHW8okbiA", "DRkvyxoEbs-",
+      "DRlSLVdkWVe", "DRzym6ZkVyK", "DSKvJahkVsT", "DSsGk7gkVvm",
+      "DUJTFIpkYvg", "DUWJA10EaPe", "DVn13iRETCZ", "DVsudIWjkcq",
+      "DVsyrBrjqR1", "DVtATGIDsS3", "DWZPdrJEbTJ", "DWjj4rYkSHl",
+      "DW91S2fEfTn", "DYDoc5Ex7qM", "DY0u8TZRVIh", "DZf3t2fxBUN"
+    ];
+
+    const container = document.getElementById("reels-container");
+
+    reels.forEach(code => {
+      const div = document.createElement("div");
+      div.className = "reel-item";
+      div.innerHTML = `<iframe src="https://www.instagram.com/reel/${code}/embed" loading="lazy" allowfullscreen></iframe>`;
+      container.appendChild(div);
+    });
+  </script>
+
+</body>
+</html>
